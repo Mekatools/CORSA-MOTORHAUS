@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORSA MOTORHAUS — Bespoke Supercar Collection &amp; Vault</title>
+  <meta name="description" content="Private luxury supercar dealership showcasing Ferrari, Lamborghini, Porsche GT, McLaren, Bugatti, Aston Martin, and Pagani with live telemetry comparison and engine acoustics." />
+
+  <!-- Editorial & Architectural Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/showroom.css" />
+
+  <!-- Pinned Three.js (for WebGL Chiaroscuro Studio Atmosphere), Lenis & GSAP -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module" src="scripts/dealership.js"></script>
+</head>
+<body>
+  <!-- Continuous 60 FPS WebGL Studio Chiaroscuro Lighting Layer -->
+  <canvas id="atelier-atmosphere" aria-hidden="true"></canvas>
+
+  <!-- Subtle Tactile Carbon/Film Grain -->
+  <div class="studio-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Architectural Navigation -->
+  <header class="motorhaus-header">
+    <a href="#zenith" class="brand-lockup" data-magnetic>
+      <svg class="brand-shield" viewBox="0 0 36 28" width="32" height="24" aria-hidden="true">
+        <path d="M4 6 L18 24 L32 6" class="shield-outer" />
+        <path d="M10 6 L18 16.5 L26 6" class="shield-inner" />
+        <line x1="18" y1="2" x2="18" y2="11" class="shield-pin" />
+      </svg>
+      <span class="brand-name">CORSA <span class="italic-serif">Motorhaus</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Showroom navigation">
+      <a href="#icons-podium" class="nav-item" data-magnetic>Icons Podium</a>
+      <a href="#dealership-vault" class="nav-item" data-magnetic>The Vault</a>
+      <a href="#concierge" class="nav-item" data-magnetic>Private Viewing</a>
+    </nav>
+
+    <a href="#dealership-vault" class="nav-cta" data-magnetic>
+      <span>Explore 9 Machines</span>
+    </a>
+  </header>
+
+  <main id="zenith">
+    <!-- ACT I: CINEMATIC DARK STUDIO HERO -->
+    <section class="hero-theater" aria-labelledby="hero-headline">
+      <div class="hero-media-frame">
+        <img
+          src="https://images.unsplash.com/photo-1601937222273-e318eb01b3ca?auto=format&fit=crop&w=1800&q=85"
+          alt="Red Ferrari 458 Italia sculpted in a dark studio"
+          class="hero-backdrop-img"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="section-plate">Geneva &bull; Monaco &bull; London &bull; Mumbai</p>
+        <h1 id="hero-headline" class="hero-display" data-split-chars>
+          <span class="line-wrap"><span class="line-inner">Pure</span></span>
+          <span class="line-wrap"><span class="line-inner italic-serif">Mechanical</span></span>
+          <span class="line-wrap"><span class="line-inner">Adrenaline</span></span>
+        </h1>
+
+        <div class="hero-lower-grid">
+          <p class="hero-lead">
+            An invitation-grade collection of naturally aspirated icons, twin-turbo track weapons, and coachbuilt hypercars—curated for collectors who demand provenance and speed.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#dealership-vault" class="btn-corsa primary" data-magnetic>Enter the Vault</a>
+            <button type="button" id="btn-hero-rev" class="btn-corsa ghost" data-magnetic>
+              <span>Hear V12 Cold Start</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span class="hint-bar"></span>
+        <span>Scroll the Collection</span>
+      </div>
+    </section>
+
+    <!-- VELOCITY-COUPLED OPPOSING MARQUEE RIBBONS -->
+    <section class="marque-ribbons" aria-label="Featured automotive marques">
+      <div class="ribbon-row">
+        <div class="ribbon-track" data-ribbon-dir="1">
+          <span>FERRARI</span><span class="sep">&diams;</span>
+          <span class="italic-serif">Lamborghini</span><span class="sep">&diams;</span>
+          <span>PORSCHE GT</span><span class="sep">&diams;</span>
+          <span class="italic-serif">McLaren</span><span class="sep">&diams;</span>
+          <span>BUGATTI</span><span class="sep">&diams;</span>
+          <span class="italic-serif">Aston Martin</span><span class="sep">&diams;</span>
+          <span>PAGANI</span><span class="sep">&diams;</span>
+        </div>
+      </div>
+
+      <div class="ribbon-row muted-row">
+        <div class="ribbon-track" data-ribbon-dir="-1">
+          <span class="italic-serif">Naturally Aspirated V12</span><span class="sep">&bull;</span>
+          <span>CARBON MONOCOQUE</span><span class="sep">&bull;</span>
+          <span class="italic-serif">Quad-Turbo W16</span><span class="sep">&bull;</span>
+          <span>TRACK HOMOLOGATED</span><span class="sep">&bull;</span>
+          <span class="italic-serif">Bespoke Provenance</span><span class="sep">&bull;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: HORIZONTAL ICONS PODIUM (SCROLL-DRIVEN GALLERY) -->
+    <section id="icons-podium" class="podium-section" aria-labelledby="podium-title">
+      <div class="podium-header">
+        <div>
+          <p class="section-plate">Curated Highlight &middot; Crown Jewels</p>
+          <h2 id="podium-title" class="section-display" data-reveal-lines>
+            The Icons <span class="italic-serif">Podium</span>
+          </h2>
+        </div>
+        <p class="podium-sub">Scroll glides horizontally across four flagship allocations currently standing on our private floor.</p>
+      </div>
+
+      <div class="podium-rail" id="podium-rail">
+        <article class="podium-card" data-tilt-card data-inspect-id="bugatti-tourbillon">
+          <div class="podium-img-wrap">
+            <img src="https://images.unsplash.com/photo-1782215850346-4cfbe37fc79e?auto=format&fit=crop&w=1400&q=85" alt="Bugatti hypercar with open dihedral doors on display" loading="lazy" />
+            <span class="podium-badge">Flagship &middot; 1,800 HP</span>
+          </div>
+          <div class="podium-meta">
+            <h3>Bugatti Tourbillon</h3>
+            <p>Naturally Aspirated V16 Hybrid &bull; 445 km/h</p>
+            <button type="button" class="text-inspect-btn">Inspect Machine &rarr;</button>
+          </div>
+        </article>
+
+        <article class="podium-card" data-tilt-card data-inspect-id="ferrari-f40">
+          <div class="podium-img-wrap">
+            <img src="https://images.unsplash.com/photo-1762857341277-333d9d9991fd?auto=format&fit=crop&w=1400&q=85" alt="Classic red Ferrari F40 supercar on exhibition floor" loading="lazy" />
+            <span class="podium-badge">Heritage &middot; Twin-Turbo V8</span>
+          </div>
+          <div class="podium-meta">
+            <h3>Ferrari F40</h3>
+            <p>Collector Grade &bull; 1,100 kg Kevlar Chassis</p>
+            <button type="button" class="text-inspect-btn">Inspect Machine &rarr;</button>
+          </div>
+        </article>
+
+        <article class="podium-card" data-tilt-card data-inspect-id="porsche-gt3rs">
+          <div class="podium-img-wrap">
+            <img src="https://images.unsplash.com/photo-1741345701055-b3e21f336bde?auto=format&fit=crop&w=1400&q=85" alt="White Porsche 911 GT3 RS track supercar" loading="lazy" />
+            <span class="podium-badge">Track &middot; 9,000 RPM</span>
+          </div>
+          <div class="podium-meta">
+            <h3>Porsche 911 GT3 RS</h3>
+            <p>Weissach Package &bull; 860 kg Aero Downforce</p>
+            <button type="button" class="text-inspect-btn">Inspect Machine &rarr;</button>
+          </div>
+        </article>
+
+        <article class="podium-card" data-tilt-card data-inspect-id="mclaren-720s">
+          <div class="podium-img-wrap">
+            <img src="https://images.unsplash.com/photo-1793030946327-7fb7093f08e6?auto=format&fit=crop&w=1400&q=85" alt="Grey McLaren 720S supercar with open dihedral doors" loading="lazy" />
+            <span class="podium-badge">Aero &middot; Dihedral</span>
+          </div>
+          <div class="podium-meta">
+            <h3>McLaren 720S Performance</h3>
+            <p>Monocage II Carbon &bull; 0–100 in 2.8s</p>
+            <button type="button" class="text-inspect-btn">Inspect Machine &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT III: INTERACTIVE DEALERSHIP VAULT (FILTER, SORT, INSPECT, COMPARE) -->
+    <section id="dealership-vault" class="vault-section" aria-labelledby="vault-title">
+      <div class="vault-header">
+        <div>
+          <p class="section-plate">Inventory &middot; Immediate Global Allocation</p>
+          <h2 id="vault-title" class="section-display" data-reveal-lines>
+            The Supercar <span class="italic-serif">Vault</span>
+          </h2>
+        </div>
+
+        <div class="vault-controls">
+          <div class="filter-pills" role="group" aria-label="Filter supercars by category">
+            <button type="button" class="filter-btn is-active" data-filter="all">All Machines</button>
+            <button type="button" class="filter-btn" data-filter="v12">V12 &amp; Hyper</button>
+            <button type="button" class="filter-btn" data-filter="track">Track Weapons</button>
+            <button type="button" class="filter-btn" data-filter="gt">Grand Tourers</button>
+            <button type="button" class="filter-btn" data-filter="heritage">Heritage</button>
+          </div>
+
+          <label class="sort-select-wrap">
+            <span class="sr-only">Sort inventory</span>
+            <select id="vault-sort" class="vault-select">
+              <option value="curated">Sort: Curated Order</option>
+              <option value="hp-desc">Horsepower: High to Low</option>
+              <option value="accel-asc">0–100 km/h: Fastest First</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Dynamically Rendered Supercar Fleet Grid -->
+      <div class="fleet-grid" id="fleet-grid"></div>
+    </section>
+
+    <!-- ACT IV: PRIVATE VIEWING CONCIERGE -->
+    <section id="concierge" class="concierge-section" aria-labelledby="concierge-title">
+      <div class="concierge-shell">
+        <div class="concierge-info">
+          <p class="section-plate">Private Allocation &middot; Bespoke Acquisition</p>
+          <h2 id="concierge-title" class="section-display" data-reveal-lines>
+            Reserve a <span class="italic-serif">Private Viewing</span>
+          </h2>
+          <p class="concierge-lead">
+            Every chassis in our vault undergoes full telemetry diagnostics, paint-depth certification, and enclosed global air-freight delivery. Request a private inspection or cold-start viewing in person.
+          </p>
+
+          <div class="atelier-metrics">
+            <div><strong>09</strong><span>Curated Allocations</span></div>
+            <div><strong>100%</strong><span>Factory Provenance</span></div>
+            <div><strong>48h</strong><span>Air-Freight Dispatch</span></div>
+          </div>
+        </div>
+
+        <form id="concierge-form" class="concierge-form" data-tilt-card>
+          <label class="field-group">
+            <span>Selected Machine</span>
+            <select id="req-car" required></select>
+          </label>
+
+          <div class="field-row">
+            <label class="field-group">
+              <span>Showroom Salon</span>
+              <select id="req-city" required>
+                <option value="Geneva Vault">Geneva Vault</option>
+                <option value="Monaco Harbor">Monaco Harbor</option>
+                <option value="Mayfair London">Mayfair London</option>
+                <option value="Mumbai BKC Atelier">Mumbai BKC Atelier</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span>Preferred Date</span>
+              <input type="date" id="req-date" required />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field-group">
+              <span>Client Name</span>
+              <input type="text" id="req-name" placeholder="e.g. Aarav Mehta" required />
+            </label>
+
+            <label class="field-group">
+              <span>Private Email</span>
+              <input type="email" id="req-email" placeholder="client@domain.com" required />
+            </label>
+          </div>
+
+          <button type="submit" class="btn-corsa primary full-btn" data-magnetic>Request Vault Pass</button>
+          <div id="concierge-confirmation" class="vault-pass-toast" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="motorhaus-footer">
+    <p>&copy; CORSA MOTORHAUS &bull; Private Supercar Collection</p>
+    <button type="button" id="btn-back-top" class="top-btn" data-magnetic>Return to Zenith &uarr;</button>
+  </footer>
+
+  <!-- FLOATING SIDE-BY-SIDE COMPARISON BAR -->
+  <div class="compare-dock" id="compare-dock" hidden>
+    <div class="compare-dock-info">
+      <span class="compare-count" id="compare-count">0 / 3 Selected</span>
+      <span class="compare-names" id="compare-names">Select up to 3 supercars to compare specs</span>
+    </div>
+    <div class="compare-dock-actions">
+      <button type="button" id="btn-open-compare" class="btn-corsa primary sm-btn">Compare Specs</button>
+      <button type="button" id="btn-clear-compare" class="btn-corsa ghost sm-btn">Clear</button>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN SUPERCAR INSPECTOR MODAL -->
+  <div class="modal-backdrop" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="modal-car-name" hidden>
+    <div class="inspector-dialog">
+      <button type="button" class="modal-close" id="btn-close-inspector" aria-label="Close inspector">&times;</button>
+
+      <div class="inspector-layout">
+        <div class="inspector-gallery">
+          <div class="inspector-main-photo">
+            <img id="modal-main-img" src="" alt="" />
+            <span class="inspector-grade-badge" id="modal-finish-badge">Factory Finish</span>
+          </div>
+
+          <div class="inspector-controls-row">
+            <div class="inspector-thumbs" id="modal-thumbs"></div>
+            <div class="finish-preview" role="group" aria-label="Photo grade preview">
+              <button type="button" class="grade-btn is-active" data-grade="factory">Factory</button>
+              <button type="button" class="grade-btn" data-grade="stealth">Stealth Mono</button>
+              <button type="button" class="grade-btn" data-grade="cinema">Corsa Cinema</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-dossier">
+          <p class="section-plate" id="modal-car-brand"></p>
+          <h2 id="modal-car-name" class="dossier-title"></h2>
+          <p class="dossier-price" id="modal-car-price"></p>
+          <p class="dossier-story" id="modal-car-story"></p>
+
+          <div class="dossier-specs" id="modal-specs-grid"></div>
+
+          <div class="dossier-actions">
+            <button type="button" id="btn-modal-rev" class="btn-corsa primary">
+              <span>Ignite &amp; Rev Engine</span>
+            </button>
+            <button type="button" id="btn-modal-reserve" class="btn-corsa ghost">
+              <span>Reserve Viewing</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE COMPARISON MATRIX MODAL -->
+  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" hidden>
+    <div class="compare-dialog">
+      <button type="button" class="modal-close" id="btn-close-compare" aria-label="Close comparison">&times;</button>
+      <p class="section-plate">Telemetry Matrix &middot; Side-by-Side</p>
+      <h2 id="compare-modal-title" class="section-display sm-title">Specification <span class="italic-serif">Comparison</span></h2>
+      <div class="compare-table-wrap" id="compare-table-wrap"></div>
+    </div>
+  </div>
+</body>
+</html>
